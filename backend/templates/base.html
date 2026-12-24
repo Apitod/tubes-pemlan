@@ -3,30 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14352B">
 <title>{{title}} — JelajahNusantara</title>
-<link rel="stylesheet" href="/static/style.css">
+<link rel="preload" href="/static/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/static/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/css/style.css">
 </head>
 <body>
-<header>
-  <div class="brand">🧭 JelajahNusantara</div>
-  <nav>
-    <a href="/">Dashboard</a>
-    <a href="/destinations">Destinasi</a>
-    <a href="/packages">Paket</a>
-    <a href="/bookings">Pemesanan</a>
-    <a href="/reviews">Ulasan AI</a>
-    <a href="/monitoring">Monitoring</a>
-    <a href="/reports">Laporan</a>
-    <a href="/activity">Aktivitas</a>
-    <a href="/csr">CSR</a>
-    <a href="/ssr">SSR</a>
-    <a href="/config">Config</a>
-    <a href="/docs">API Docs</a>
-  </nav>
-</header>
-<main>
+<a class="skip-link" href="#main">Lewati ke konten</a>
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text"><strong>JelajahNusantara</strong><small>Arsip wisata</small></span>
+    </a>
+    {{nav}}
+    <div class="sidebar-foot">
+      <span>Kelompok 7</span>
+      <span class="mono">v1.0.0</span>
+    </div>
+  </aside>
+  <div class="sidebar-scrim" id="scrim"></div>
+  <div class="workspace">
+    <header class="topbar">
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Buka navigasi" aria-controls="sidebar">Menu</button>
+      <div class="crumb">{{crumb}}</div>
+      <div class="topbar-status"><span class="live-dot" aria-hidden="true"></span> Layanan lokal aktif</div>
+    </header>
+    <main id="main">
 {{body}}
-</main>
+    </main>
+  </div>
+</div>
+<script src="/static/js/app.js"></script>
 {{script}}
 </body>
 </html>

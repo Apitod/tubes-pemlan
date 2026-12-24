@@ -21,6 +21,7 @@ class TourismService:
             evaluator or MockAIEvaluator(), logger=JsonLogWriter(LOG_FILE)
         )
         self.history: list[dict] = []
+        self._log_history("Sistem siap", "Data awal destinasi dan paket wisata dimuat")
 
     def _log_history(self, action: str, detail: str):
         self.history.append({

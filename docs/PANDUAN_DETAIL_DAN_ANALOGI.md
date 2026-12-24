@@ -260,14 +260,15 @@ ruangan ikut diperbarui. Server push = pengumuman otomatis tiap 5 detik dari kan
 
 | Metrik | CSR | SSR |
 |---|---|---|
-| FCP | 0,8 s | 0,8 s |
-| LCP | 0,8 s | 0,8 s |
-| Speed Index | 0,8 s | 1,0 s |
-| Performance Score | 100 | 100 |
+| FCP | 0,9 s | 0,9 s |
+| LCP | 2,3 s | 0,9 s |
+| Speed Index | 0,9 s | 1,2 s |
+| Performance Score | 98 | 100 |
 
-Analisis: pada pengujian ini FCP dan LCP kedua pendekatan sama (0,8 s); CSR unggul Speed Index
-karena halaman awal lebih ringan, sedangkan SSR mengirim HTML lebih besar karena data sudah
-dirender server.
+Analisis: FCP keduanya sama (0,9 s). SSR jauh lebih cepat pada LCP (0,9 s vs 2,3 s) karena data
+dan gambar destinasi sudah ada di HTML awal; CSR baru menampilkan kartu setelah `fetch()` selesai.
+CSR unggul Speed Index (0,9 s) karena HTML awalnya lebih ringan (hanya kerangka dan skeleton),
+sedangkan SSR mengirim HTML lebih besar berisi seluruh kartu.
 
 ---
 

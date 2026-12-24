@@ -96,11 +96,13 @@ Tubes/
 
 | Metrik | CSR `/csr` | SSR `/ssr` |
 |---|---|---|
-| Performance Score | 100 | 100 |
-| First Contentful Paint (FCP) | 0,8 s | 0,8 s |
-| Largest Contentful Paint (LCP) | 0,8 s | 0,8 s |
-| Speed Index | 0,8 s | 1,0 s |
+| Performance Score | 98 | 100 |
+| First Contentful Paint (FCP) | 0,9 s | 0,9 s |
+| Largest Contentful Paint (LCP) | 2,3 s | 0,9 s |
+| Speed Index | 0,9 s | 1,2 s |
 | Cumulative Layout Shift | 0 | 0 |
+
+Analisis: SSR mengirim data dan gambar destinasi langsung di HTML awal sehingga LCP jauh lebih cepat (0,9 s vs 2,3 s) dan skor sempurna. CSR punya HTML awal lebih ringan (Speed Index 0,9 s), tetapi kartu destinasi baru muncul setelah `fetch()` selesai sehingga LCP tertunda.
 
 Laporan lengkap: `docs/lighthouse/csr.report.html`, `docs/lighthouse/ssr.report.html`.
 
@@ -109,3 +111,9 @@ Laporan lengkap: `docs/lighthouse/csr.report.html`, `docs/lighthouse/ssr.report.
 - `docs/PANDUAN_DETAIL_DAN_ANALOGI.md` — penjelasan detail setiap materi + analogi + persiapan oral defense.
 - `docs/LAPORAN_TUBES_PEMLAN.docx` / `.pdf` — laporan dokumentasi dengan screenshot seluruh materi.
 - `docs/retry_demo_output.txt`, `docs/api_test_output.txt`, `docs/git_output.txt` — log pengujian.
+
+## Aset Antarmuka
+
+- Foto destinasi: Wikimedia Commons (Lake Toba, Borobudur, Kuta Beach, Mount Bromo), dikompresi ke WebP.
+- Tipografi: Geist dan Geist Mono (self-hosted di `frontend/fonts/`).
+- Ikon navigasi memakai nomor indeks dan penanda teks, tanpa library ikon eksternal.

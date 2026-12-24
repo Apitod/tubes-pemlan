@@ -1,5 +1,7 @@
 $ git log --graph --oneline --all --decorate
-* 3a3e46e (HEAD -> main, tag: v1.0.0) Perbaiki komentar audit log agar modul Python valid
+* 736e362 (HEAD -> main) Desain ulang antarmuka JelajahNusantara dan perbarui bukti Lighthouse
+* 2187c22 (tag: v1.0.0) Perbarui bukti riwayat Git dan log pengujian
+* 3a3e46e Perbaiki komentar audit log agar modul Python valid
 * 84a93b0 Tambah dokumentasi, screenshot pengujian, dan laporan akhir
 *   27b7868 Merge branch feat/audit-log ke main
 |\  
@@ -16,7 +18,6 @@ v1.0.0
 
 $ git status --short
  M docs/git_output.txt
- M logs/application.json
 
 $ cat .gitignore
 .venv/
