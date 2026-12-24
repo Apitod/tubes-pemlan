@@ -1,0 +1,21 @@
+
+=== Kasus 1: berhasil pada percobaan awal ===
+{"timestamp": "2026-12-24T18:23:34.742+08:00", "service": "ai_evaluator", "attempt": 1, "status": "success"}
+fallback_used: False
+summary: {'grade': 'A', 'similarity_score': 0.98, 'notes': 'Evaluasi mock AI: 4 kata positif, 0 kata negatif terdeteksi.'}
+
+=== Kasus 2: gagal dua kali lalu berhasil pada percobaan ke-3 ===
+{"timestamp": "2026-12-24T18:23:34.743+08:00", "service": "ai_evaluator", "attempt": 1, "status": "retry_scheduled", "delay_sec": 0.2, "error": "Layanan AI gagal sementara (panggilan 1)"}
+{"timestamp": "2026-12-24T18:23:34.943+08:00", "service": "ai_evaluator", "attempt": 2, "status": "retry_scheduled", "delay_sec": 0.4, "error": "Layanan AI gagal sementara (panggilan 2)"}
+{"timestamp": "2026-12-24T18:23:35.344+08:00", "service": "ai_evaluator", "attempt": 3, "status": "success"}
+fallback_used: False
+summary: {'grade': 'A', 'similarity_score': 0.98, 'notes': 'Evaluasi mock AI: 4 kata positif, 0 kata negatif terdeteksi.'}
+
+=== Kasus 3: gagal terus-menerus -> fallback aktif ===
+{"timestamp": "2026-12-24T18:23:35.344+08:00", "service": "ai_evaluator", "attempt": 1, "status": "retry_scheduled", "delay_sec": 0.2, "error": "Layanan AI gagal sementara (panggilan 1)"}
+{"timestamp": "2026-12-24T18:23:35.545+08:00", "service": "ai_evaluator", "attempt": 2, "status": "retry_scheduled", "delay_sec": 0.4, "error": "Layanan AI gagal sementara (panggilan 2)"}
+{"timestamp": "2026-12-24T18:23:35.946+08:00", "service": "ai_evaluator", "attempt": 3, "status": "retry_scheduled", "delay_sec": 0.8, "error": "Layanan AI gagal sementara (panggilan 3)"}
+{"timestamp": "2026-12-24T18:23:36.747+08:00", "service": "ai_evaluator", "attempt": 4, "status": "failed_max_retry", "error": "Layanan AI gagal sementara (panggilan 4)"}
+{"timestamp": "2026-12-24T18:23:36.748+08:00", "service": "ai_evaluator", "attempt": 4, "status": "fallback_activated", "fallback": true, "error": "Layanan AI gagal sementara (panggilan 4)"}
+fallback_used: True
+summary: {'grade': 'D', 'similarity_score': 0.0, 'notes': '[FALLBACK] Layanan AI tidak tersedia. Ulasan dicatat untuk ditinjau manual.'}

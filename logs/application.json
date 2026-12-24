@@ -1,0 +1,81 @@
+[
+  {
+    "timestamp": "2026-12-24T18:23:34.742+08:00",
+    "service": "ai_evaluator",
+    "attempt": 1,
+    "status": "success"
+  },
+  {
+    "timestamp": "2026-12-24T18:23:34.743+08:00",
+    "service": "ai_evaluator",
+    "attempt": 1,
+    "status": "retry_scheduled",
+    "delay_sec": 0.2,
+    "error": "Layanan AI gagal sementara (panggilan 1)"
+  },
+  {
+    "timestamp": "2026-12-24T18:23:34.943+08:00",
+    "service": "ai_evaluator",
+    "attempt": 2,
+    "status": "retry_scheduled",
+    "delay_sec": 0.4,
+    "error": "Layanan AI gagal sementara (panggilan 2)"
+  },
+  {
+    "timestamp": "2026-12-24T18:23:35.344+08:00",
+    "service": "ai_evaluator",
+    "attempt": 3,
+    "status": "success"
+  },
+  {
+    "timestamp": "2026-12-24T18:23:35.344+08:00",
+    "service": "ai_evaluator",
+    "attempt": 1,
+    "status": "retry_scheduled",
+    "delay_sec": 0.2,
+    "error": "Layanan AI gagal sementara (panggilan 1)"
+  },
+  {
+    "timestamp": "2026-12-24T18:23:35.545+08:00",
+    "service": "ai_evaluator",
+    "attempt": 2,
+    "status": "retry_scheduled",
+    "delay_sec": 0.4,
+    "error": "Layanan AI gagal sementara (panggilan 2)"
+  },
+  {
+    "timestamp": "2026-12-24T18:23:35.946+08:00",
+    "service": "ai_evaluator",
+    "attempt": 3,
+    "status": "retry_scheduled",
+    "delay_sec": 0.8,
+    "error": "Layanan AI gagal sementara (panggilan 3)"
+  },
+  {
+    "timestamp": "2026-12-24T18:23:36.747+08:00",
+    "service": "ai_evaluator",
+    "attempt": 4,
+    "status": "failed_max_retry",
+    "error": "Layanan AI gagal sementara (panggilan 4)"
+  },
+  {
+    "timestamp": "2026-12-24T18:23:36.748+08:00",
+    "service": "ai_evaluator",
+    "attempt": 4,
+    "status": "fallback_activated",
+    "fallback": true,
+    "error": "Layanan AI gagal sementara (panggilan 4)"
+  },
+  {
+    "timestamp": "2026-12-24T18:24:15.560+08:00",
+    "service": "ai_evaluator",
+    "attempt": 1,
+    "status": "success"
+  },
+  {
+    "timestamp": "2026-12-24T18:25:08.965+08:00",
+    "service": "ai_evaluator",
+    "attempt": 1,
+    "status": "success"
+  }
+]

@@ -1,0 +1,36 @@
+=== GET / (dashboard) ===
+HTTP 200
+=== GET /destinations ===
+HTTP 200
+=== POST /api/packages valid ===
+{"id":4,"name":"Paket Wisata Ummul","destination_id":3,"price":1500000.0,"capacity":12,"duration_days":3,"description":"Paket pantai"}
+HTTP 201
+=== GET /api/packages ===
+{"data":[{"id":1,"name":"Paket Danau Toba 3H2M","destination_id":1,"duration_days":3,"price":1850000,"capacity":20,"description":"Toba, Samosir, dan Tomok."},{"id":2,"name":"Borobudur Sunrise","destination_id":2,"duration_days":2,"price":950000,"capacity":15,"description":"Sunrise punthuk Setumbu dan Borobudur."},{"id":3,"name":"Bromo Adventure","destination_id":4,"duration_days":2,"price":1250000,"capacity":18,"description":"Bromo, Bukit Teletubbies, dan Kawah."},{"id":4,"name":"Paket Wisata Ummul","destination_id":3,"price":1500000.0,"capacity":12,"duration_days":3,"description":"Paket pantai"}]}
+HTTP 200
+=== POST /api/packages invalid (422) ===
+{"detail":[{"type":"string_too_short","loc":["body","name"],"msg":"String should have at least 3 characters","input":"AB","ctx":{"min_length":3}},{"type":"greater_than","loc":["body","destination_id"],"msg":"Input should be greater than 0","input":0,"ctx":{"gt":0}},{"type":"less_than_equal","loc":["body","duration_days"],"msg":"Input should be less than or equal to 30","input":99,"ctx":{"le":30}},{"type":"greater_than","loc":["body","price"],"msg":"Input should be greater than 0","input":-5,"ctx":{"gt":0.0}},{"type":"greater_than_equal","loc":["body","capacity"],"msg":"Input should be greater than or equal to 1","input":0,"ctx":{"ge":1}}]}
+HTTP 422
+=== POST /api/bookings valid ===
+{"id":2,"token":"e079296a-9177-4f61-94a7-c7cc6bc8b9e6","package_id":2,"customer_name":"Kelompok Tujuh","email":"kelompok7@example.com","participants":2,"visit_date":"2027-02-01","total_price":1900000,"tax":95000.0,"status":"CONFIRMED"}
+HTTP 201
+=== POST /api/bookings invalid email (422) ===
+{"detail":[{"type":"value_error","loc":["body","email"],"msg":"value is not a valid email address: An email address must have an @-sign.","input":"bukan-email","ctx":{"reason":"An email address must have an @-sign."}},{"type":"greater_than_equal","loc":["body","participants"],"msg":"Input should be greater than or equal to 1","input":0,"ctx":{"ge":1}}]}
+HTTP 422
+=== POST /api/bookings over capacity (400) ===
+{"detail":"Kapasitas paket tidak cukup. Sisa kursi: 13."}
+HTTP 400
+=== POST /api/evaluate-review ===
+{"id":1,"customer_name":"Razan","rating":5,"text":"Pantai sangat indah, bersih, ramah, dan nyaman","grade":"A","similarity_score":0.98,"notes":"Evaluasi mock AI: 4 kata positif, 0 kata negatif terdeteksi.","fallback_used":false}
+HTTP 201
+=== GET /api/audit-log ===
+{"total_requests":10,"frequency_by_status":{"200":3,"404":1,"500":0,"201":3,"422":2,"400":1},"endpoints_by_status":{"404":["/health"],"200":["/","/destinations","/api/packages"],"201":["/api/packages","/api/bookings","/api/evaluate-review"],"422":["/api/packages","/api/bookings"],"400":["/api/bookings"]},"unique_ips":1}
+=== GET /api/config ===
+{"app_name":"JelajahNusantara","secret_token":"****2026","secret_token_set":true}
+=== GET /tidak-ada (404) ===
+HTTP 404
+=== GET /api/demo-error (500) ===
+{"error":"Simulasi error server"}
+HTTP 500
+=== GET /api/audit-log after ===
+{"total_requests":14,"frequency_by_status":{"200":5,"404":2,"500":1,"201":3,"422":2,"400":1},"endpoints_by_status":{"404":["/health","/tidak-ada"],"200":["/","/destinations","/api/packages","/api/audit-log","/api/config"],"201":["/api/packages","/api/bookings","/api/evaluate-review"],"422":["/api/packages","/api/bookings"],"400":["/api/bookings"],"500":["/api/demo-error"]},"unique_ips":1}
