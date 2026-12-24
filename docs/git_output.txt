@@ -1,0 +1,24 @@
+$ git log --graph --oneline --all --decorate
+*   27b7868 (HEAD -> main, tag: v1.0.0) Merge branch feat/audit-log ke main
+|\  
+| * b62f0fc (feat/audit-log) Tambah fitur dan pengujian audit log
+|/  
+* f636866 Commit awal: struktur proyek JelajahNusantara
+
+$ git branch -a
+  feat/audit-log
+* main
+
+$ git tag
+v1.0.0
+
+$ git status --short
+?? docs/git_output.txt
+
+$ cat .gitignore
+.venv/
+__pycache__/
+*.pyc
+.env
+.pytest_cache/
+java-module/out/
