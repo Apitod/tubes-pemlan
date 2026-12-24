@@ -1,5 +1,7 @@
 $ git log --graph --oneline --all --decorate
-*   27b7868 (HEAD -> main, tag: v1.0.0) Merge branch feat/audit-log ke main
+* 3a3e46e (HEAD -> main, tag: v1.0.0) Perbaiki komentar audit log agar modul Python valid
+* 84a93b0 Tambah dokumentasi, screenshot pengujian, dan laporan akhir
+*   27b7868 Merge branch feat/audit-log ke main
 |\  
 | * b62f0fc (feat/audit-log) Tambah fitur dan pengujian audit log
 |/  
@@ -13,7 +15,8 @@ $ git tag
 v1.0.0
 
 $ git status --short
-?? docs/git_output.txt
+ M docs/git_output.txt
+ M logs/application.json
 
 $ cat .gitignore
 .venv/
