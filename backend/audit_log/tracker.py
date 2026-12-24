@@ -51,3 +51,4 @@ class MemoryLogTracker(ILogTracker):
             "endpoints_by_status": self.get_endpoints_by_status(),
             "unique_ips": self.unique_ips(),
         }
+// audit log feature
