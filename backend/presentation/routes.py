@@ -25,9 +25,6 @@ NAV_GROUPS = [
         ("Pemesanan", "/bookings", "bookings", "04"),
         ("Ulasan AI", "/reviews", "reviews", "05"),
     ]),
-    ("Kecerdasan Buatan", [
-        ("Asisten wisata", "/asisten", "assistant", "AI"),
-    ]),
     ("Pemantauan", [
         ("Monitoring", "/monitoring", "monitoring", "06"),
         ("Laporan", "/reports", "reports", "07"),
@@ -43,9 +40,9 @@ NAV_GROUPS = [
 
 PAGE_LABELS = {
     "dashboard": "Dashboard", "destinations": "Destinasi", "packages": "Paket wisata",
-    "bookings": "Pemesanan", "reviews": "Ulasan AI", "assistant": "Asisten Wisata",
-    "monitoring": "Monitoring", "reports": "Laporan", "activity": "Aktivitas",
-    "csr": "CSR", "ssr": "SSR", "config": "Konfigurasi", "docs": "API Docs",
+    "bookings": "Pemesanan", "reviews": "Ulasan AI", "monitoring": "Monitoring",
+    "reports": "Laporan", "activity": "Aktivitas", "csr": "CSR", "ssr": "SSR",
+    "config": "Konfigurasi", "docs": "API Docs",
 }
 
 
@@ -659,84 +656,6 @@ def create_web_router(service, tracker) -> APIRouter:
         }
         </script>"""
         return render_page("Monitoring", body, script, active="monitoring")
-
-    @router.get("/asisten", response_class=HTMLResponse)
-    def assistant_page():
-        body = """
-        <div class="page-head assistant-head">
-          <div>
-            <p class="eyebrow">Retrieval-Augmented Generation</p>
-            <h1>Asisten Wisata Nusantara</h1>
-            <p class="page-sub">Tanyakan destinasi, paket, harga tiket, atau tips perjalanan. Setiap jawaban disertai sitasi sumber dan katalog paket terkait.</p>
-          </div>
-          <div class="assistant-status-pill" id="assistant-status-pill">
-            <span class="live-dot" aria-hidden="true"></span>
-            <span id="assistant-model-label">Menyiapkan indeks…</span>
-          </div>
-        </div>
-        <div class="assistant-layout">
-          <section class="assistant-chat-panel" aria-label="Percakapan asisten">
-            <div class="chat-head">
-              <div class="chat-agent">
-                <span class="agent-mark" aria-hidden="true">AN</span>
-                <div>
-                  <strong>Asisten Wisata</strong>
-                  <span id="chat-subtitle">Siap menjawab dari dokumen pariwisata</span>
-                </div>
-              </div>
-              <button type="button" class="btn btn-ghost btn-sm" id="new-chat-btn">Percakapan baru</button>
-            </div>
-            <div id="chat-messages" class="chat-messages" aria-live="polite">
-              <article class="msg msg-assistant welcome-msg" data-welcome>
-                <div class="msg-avatar" aria-hidden="true">AN</div>
-                <div class="msg-body">
-                  <div class="msg-meta"><strong>Asisten Wisata</strong><span>RAG · sitasi sumber</span></div>
-                  <div class="msg-content">
-                    <p>Halo! Saya bantu menjelajahi destinasi dan paket wisata Nusantara berdasarkan dokumen yang tersedia. Coba tanyakan salah satu topik berikut:</p>
-                    <div class="suggestions">
-                      <button type="button" class="suggestion" data-question="Rekomendasi wisata budaya di Jawa Tengah budget 2 juta">Rekomendasi wisata budaya di Jawa Tengah budget 2 juta</button>
-                      <button type="button" class="suggestion" data-question="Ceritakan daya tarik Danau Toba dan berapa harga tiketnya">Ceritakan daya tarik Danau Toba dan berapa harga tiketnya</button>
-                      <button type="button" class="suggestion" data-question="Kapan waktu terbaik ke Gunung Bromo?">Kapan waktu terbaik ke Gunung Bromo?</button>
-                      <button type="button" class="suggestion" data-question="Paket wisata apa yang cocok untuk keluarga dengan budget 2 juta?">Paket wisata apa yang cocok untuk keluarga dengan budget 2 juta?</button>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            </div>
-            <div id="chat-error" class="alert alert-error chat-error" role="alert" style="display:none"></div>
-            <form id="chat-form" class="chat-composer">
-              <label class="sr-only" for="chat-input">Tulis pertanyaan</label>
-              <textarea id="chat-input" rows="1" maxlength="1000" placeholder="Tanyakan destinasi, paket wisata, atau tips perjalanan…" autocomplete="off"></textarea>
-              <button type="submit" class="btn chat-send" id="chat-send">Tanya</button>
-              <div class="composer-hint"><span>Enter untuk kirim · Shift+Enter baris baru</span><span id="char-count">0/1000</span></div>
-            </form>
-          </section>
-          <aside class="assistant-side" aria-label="Informasi pengetahuan asisten">
-            <section class="panel side-panel">
-              <div class="panel-head"><h2>Pengetahuan aktif</h2><span class="meta" id="index-mode">—</span></div>
-              <div class="side-stats">
-                <div><span>Dokumen</span><strong id="doc-count">—</strong></div>
-                <div><span>Potongan teks</span><strong id="chunk-count">—</strong></div>
-                <div><span>Model jawaban</span><strong id="llm-model" class="mono-small">—</strong></div>
-                <div><span>Model embedding</span><strong id="embed-model" class="mono-small">—</strong></div>
-              </div>
-              <button type="button" class="btn btn-ghost btn-sm side-reindex" id="reindex-btn">Indeks ulang dokumen</button>
-              <div id="reindex-note" class="muted side-note">Indeks dibangun dari dokumen di folder knowledge dan katalog destinasi/paket terbaru.</div>
-              <div id="doc-list" class="doc-list"></div>
-            </section>
-            <section class="panel side-panel">
-              <div class="panel-head"><h2>Cara asisten menjawab</h2><span class="meta">RAG</span></div>
-              <ol class="rag-steps">
-                <li><span>01</span><div><strong>Retrieve</strong> Cari potongan dokumen paling relevan dengan embedding + keyword.</div></li>
-                <li><span>02</span><div><strong>Augment</strong> Gabungkan konteks dokumen dan data katalog paket terbaru.</div></li>
-                <li><span>03</span><div><strong>Generate</strong> Model OpenCode Go menyusun jawaban dari konteks.</div></li>
-                <li><span>04</span><div><strong>Cite</strong> Tampilkan sitasi [S1], [S2], dan paket wisata terkait.</div></li>
-              </ol>
-            </section>
-          </aside>
-        </div>"""
-        return render_page("Asisten Wisata", body,
-                           '<script src="/static/js/assistant.js"></script>', active="assistant")
 
     @router.get("/csr", response_class=HTMLResponse)
     def csr_page():

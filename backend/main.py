@@ -10,14 +10,11 @@ from backend.audit_log.tracker import LogEntry, MemoryLogTracker
 from backend.business_logic.exceptions import DomainError
 from backend.business_logic.service import TourismService
 from backend.api.routes import create_api_router
-from backend.assistant.routes import create_assistant_router
-from backend.assistant.service import AssistantService
 from backend.presentation.routes import create_web_router
 from backend.websocket.manager import ConnectionManager
 
 tracker = MemoryLogTracker()
 service = TourismService()
-assistant = AssistantService(service)
 manager = ConnectionManager()
 
 
@@ -38,7 +35,6 @@ app = FastAPI(
 )
 app.mount("/static", StaticFiles(directory="frontend"), name="static")
 app.include_router(create_api_router(service, tracker))
-app.include_router(create_assistant_router(assistant))
 app.include_router(create_web_router(service, tracker))
 
 
