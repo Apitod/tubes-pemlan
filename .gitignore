@@ -4,3 +4,4 @@ __pycache__/
 .env
 .pytest_cache/
 java-module/out/
+logs/assistant_index.json
